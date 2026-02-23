@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LONEWOLF 專題測試 Landing</title>
+
+  <!-- GA4: Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-77QCJK89YK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-77QCJK89YK');
+  </script>
+
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", Arial; padding: 40px; line-height: 1.6; }
+    .card { max-width: 680px; margin: 0 auto; border: 1px solid #ddd; border-radius: 16px; padding: 24px; }
+    button, a.btn { display: inline-block; padding: 12px 16px; border-radius: 12px; text-decoration: none; border: 0; cursor: pointer; }
+    a.btn { background: #111; color: #fff; }
+    .muted { color: #666; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>GA4 郵件追蹤測試頁</h1>
+    <p class="muted">用途：從郵件點進來 → 這頁記錄 GA4 → 點按鈕導到 YouTube</p>
+
+    <p>請點下面按鈕前往 YouTube：</p>
+
+    <!-- 你的 YouTube 連結（可替換成你真正要的影片） -->
+    <a class="btn" id="ytBtn"
+       href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+       target="_blank" rel="noopener">
+      前往 YouTube
+    </a>
+
+    <p class="muted" style="margin-top:16px;">
+      如果 GA4 有裝成功，你在 GA4 即時報表會看到你的瀏覽與外連點擊。
+    </p>
+  </div>
+
+  <script>
+    // 加一道「按鈕點擊事件」(可選，但專題展示很好用)
+    document.getElementById('ytBtn').addEventListener('click', function() {
+      gtag('event', 'click_youtube', { 'link_url': this.href });
+    });
+  </script>
+</body>
+</html>
